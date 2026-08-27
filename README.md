@@ -1,43 +1,47 @@
-# G-SOS: Geometric Symbiotic Organism Search for Cloud Task Scheduling
+# G-SOS Cloud Task Scheduling Simulation
 
-This repository contains the implementation of **G-SOS (Geometric Symbiotic Organism Search)**, an advanced metaheuristic algorithm designed to optimize task scheduling and load balancing in heterogeneous Cloud Computing environments. 
-
-The project compares the modified **G-SOS** framework against the **Traditional SOS** algorithm using the **CloudSim** simulation toolkit, demonstrating a significant breakthrough in workload equity.
+This repository contains the simulation setup and empirical analysis of **Geometric-Symbiotic Organisms Search (G-SOS)** compared against standard **Symbiotic Organisms Search (SOS)** for multi-objective cloud task scheduling using **CloudSim**.
 
 ---
 
-##  Key Innovations & Modifications
+##  Key Highlights
 
-Traditional SOS relies heavily on linear arithmetic, which often leads to load imbalance in heterogeneous clouds. This project introduces three strategic mathematical modifications to overcome these limitations:
-
-1. **Mutualism Phase Transformation:** Replaced the Arithmetic Mean with a **Geometric Mean Matrix** to ensure structural equity during interaction and prevent task clumping on specific VMs.
-2. **Tightened Commensalism Factor:** Narrowed the exploration factor range from the traditional `[-1.0, 1.0]` to a targeted **`[0.4, 0.9]`** to drastically reduce random search noise and accelerate convergence.
-3. **Robust Discrete Resource Mapping:** Implemented **`Math.floorMod()`** combined with a **Gaussian (Normal) Distribution shift** to eliminate index mapping bias towards lower-indexed VMs (e.g., VM 0).
-
----
-
-##  Performance Benchmarks (CloudSim Results)
-
-The framework was thoroughly tested in a heterogeneous cloud infrastructure simulated via CloudSim (100 Tasks distributed across 5 diverse Virtual Machines).
-
-| Evaluation Metrics | Traditional SOS | Modified G-SOS | Strategic Impact / Improvement |
-| :--- | :---: | :---: | :---: |
-| **Makespan (Execution Time)** | 69.04 Sec | 68.93 Sec | **+0.16% Faster** |
-| **Degree of Imbalance (DOI)** | 0.0195 | 0.0097 | **+50.62% Better Load Equity** |
-| **Infrastructure Cost** | $925.43 | $926.02 | -0.06% (Negligible Trade-off for Stability) |
-
-###  Strategic Insight:
-While maintaining optimal processing speeds and cost structures, **G-SOS cuts workload imbalance by over half (50.62%)**. This prevents server bottlenecks, eliminates single points of failure, and protects physical cloud hardware from early fatigue.
+* **Geometric Mean Integration**: Dampens outliers in the Mutualism Phase for smooth convergence.
+* **Tuned Commensalism Phase**: Uses a restricted scaling range $[0.4, 0.9]$ to enforce target-oriented positive exploration.
+* **Multi-Objective Fitness Function**: Jointly optimizes **Makespan (40%)**, **Cost (30%)**, **Degree of Imbalance (DOI - 20%)**, and **Response Time (10%)**.
+* **Load Balance Optimization**: Reduces Degree of Imbalance (DOI) by **~50.6%** with negligible trade-offs in execution cost.
 
 ---
 
 ##  Repository Structure
 
-```tree
-├── NetBeans_Project/
-│   └── GSOS_Vs_SOS_CloudScheduling.java  # Main CloudSim simulation framework
-├── Google_Colab/
-│   └── G_SOS_Performance_Analysis.ipynb  # Python script for plotting convergence & DOI charts
-├── Data_Outputs/
-│   └── scheduling_comparison.csv         # Generated simulation log data
-└── README.md                             # Project documentation
+* **`GSOS_TaskScheduling.java`**: Standalone implementation of the G-SOS multi-objective task scheduling algorithm in CloudSim.
+* **`GSOS_Vs_SOS_CloudScheduling.java`**: Head-to-head performance comparison between traditional SOS and modified G-SOS under fixed seeds.
+* **`cloud.ipynb`**: Jupyter Notebook containing data visualization, graph plotting, and analytical breakdowns of the simulation logs.
+* **`simulation_results.csv`**: Detailed task-to-VM assignment logs, execution times, and costs for G-SOS runs.
+* **`scheduling_comparison.csv`**: Comparative metrics between standard SOS and G-SOS across 50 and 100 task workloads.
+
+---
+
+##  Experimental Parameters
+
+| Parameter | Value |
+| :--- | :--- |
+| **Simulated Environment** | CloudSim Framework |
+| **Number of Tasks** | 50 / 100 Cloudlets |
+| **Number of Virtual Machines** | 5 VMs (Heterogeneous MIPS & Costs) |
+| **Ecosystem Size** | 30 |
+| **Max Iterations** | 100 |
+| **Seed Configuration** | Fixed Seed (`Random(42)`) for Fair Evaluation |
+
+---
+
+##  Performance Trade-off Summary
+
+| Metric | Outcome (G-SOS vs SOS) |
+| :--- | :--- |
+| **Degree of Imbalance (DOI)** | **↓ 50.6%** (Significant Fairness Gain) |
+| **Makespan** | **↓ 0.16%** (Slight Efficiency Improvement) |
+| **Cost** | **+ 0.06%** (Negligible Cost Increase) |
+
+---
